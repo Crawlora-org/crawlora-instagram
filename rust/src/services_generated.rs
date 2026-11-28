@@ -63,23 +63,53 @@ pub struct InstagramApi {
 
 impl InstagramApi {
     pub async fn comments(&self, params: InstagramCommentsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("instagram-comments", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "instagram-comments",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn post(&self, params: InstagramPostParams) -> Result<ApiResponse, Error> {
-        self.inner.call("instagram-post", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "instagram-post",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn profile(&self, params: InstagramProfileParams) -> Result<ApiResponse, Error> {
-        self.inner.call("instagram-profile", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "instagram-profile",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn reels(&self, params: InstagramReelsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("instagram-reels", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "instagram-reels",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn user_posts(&self, params: InstagramUserPostsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("instagram-user-posts", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "instagram-user-posts",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
 }

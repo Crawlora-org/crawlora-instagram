@@ -1,0 +1,204 @@
+{
+  "platform": "instagram",
+  "operationCount": 5,
+  "operationIds": [
+    "instagram-comments",
+    "instagram-post",
+    "instagram-profile",
+    "instagram-reels",
+    "instagram-user-posts"
+  ],
+  "methods": {
+    "comments": "instagram-comments",
+    "post": "instagram-post",
+    "profile": "instagram-profile",
+    "reels": "instagram-reels",
+    "user_posts": "instagram-user-posts"
+  },
+  "operations": {
+    "instagram-comments": {
+      "id": "instagram-comments",
+      "method": "GET",
+      "path": "/instagram/post/comments",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Public Instagram post or Reel URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.instagram.com/google/p/DecN711mjpI/"
+        },
+        {
+          "description": "Opaque cursor from the previous response's paging_info.max_id",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "instagram-post": {
+      "id": "instagram-post",
+      "method": "GET",
+      "path": "/instagram/post/{id}/{post_id}",
+      "pathParams": [
+        "id",
+        "post_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Instagram user ID retained for route compatibility; ownership is not verified",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "1067259270"
+        },
+        {
+          "description": "Instagram URL shortcode (media.code), not a numeric media ID",
+          "in": "path",
+          "name": "post_id",
+          "required": true,
+          "type": "string",
+          "x-example": "DNBxHTZRigP"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "instagram-profile": {
+      "id": "instagram-profile",
+      "method": "GET",
+      "path": "/instagram/profile/{username}",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Instagram username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "google"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "instagram-reels": {
+      "id": "instagram-reels",
+      "method": "GET",
+      "path": "/instagram/reels/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Instagram user ID (not a username)",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "45374573700"
+        },
+        {
+          "description": "Pagination cursor for fetching the next page of Reels",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "instagram-user-posts": {
+      "id": "instagram-user-posts",
+      "method": "GET",
+      "path": "/instagram/user/{username}/posts",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Instagram username, optionally prefixed with @",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "google"
+        },
+        {
+          "description": "Opaque cursor from the previous response's paging_info.max_id",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

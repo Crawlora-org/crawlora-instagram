@@ -1,0 +1,1319 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "instagram.BusinessAddress": {
+      "properties": {
+        "city_name": {
+          "description": "City and region of the business location, such as `Mountain View, California`.",
+          "example": "Mountain View, California",
+          "type": "string"
+        },
+        "latitude": {
+          "description": "Latitude of the business location, in decimal degrees.",
+          "example": 37.4221,
+          "type": "number"
+        },
+        "longitude": {
+          "description": "Longitude of the business location, in decimal degrees.",
+          "example": -122.08432,
+          "type": "number"
+        },
+        "street_address": {
+          "description": "Street address of the business location.",
+          "example": "1600 Amphitheatre Pkwy",
+          "type": "string"
+        },
+        "zip_code": {
+          "description": "Postal code of the business location.",
+          "example": "94043",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.Caption": {
+      "properties": {
+        "text": {
+          "description": "Caption text of the reel.",
+          "type": "string"
+        },
+        "user": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.User"
+            }
+          ],
+          "description": "Account that wrote the caption."
+        }
+      },
+      "type": "object"
+    },
+    "instagram.ClipsMetadata": {
+      "properties": {
+        "audio_type": {
+          "description": "Kind of audio used by the reel, as Instagram labels it.",
+          "type": "string"
+        },
+        "is_shared_to_fb": {
+          "description": "Whether the reel was also shared to Facebook.",
+          "type": "boolean"
+        },
+        "original_sound_info": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.OriginalSoundInfo"
+            }
+          ],
+          "description": "Details of the original sound used in the reel."
+        }
+      },
+      "type": "object"
+    },
+    "instagram.IGArtist": {
+      "properties": {
+        "id": {
+          "description": "Instagram ID of the account credited for the sound.",
+          "type": "string"
+        },
+        "username": {
+          "description": "Username of the account credited for the sound.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.IGCaption": {
+      "properties": {
+        "created_at": {
+          "description": "Time the caption was written, in Unix seconds.",
+          "type": "integer"
+        },
+        "pk": {
+          "description": "Instagram ID of the caption.",
+          "type": "string"
+        },
+        "text": {
+          "description": "Caption text of the post.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.IGOwner": {
+      "properties": {
+        "id": {
+          "description": "Instagram ID of the account that owns the post.",
+          "type": "string"
+        },
+        "is_private": {
+          "description": "Whether the owning account is private.",
+          "type": "boolean"
+        },
+        "pk": {
+          "description": "Instagram primary key of the account that owns the post.",
+          "type": "string"
+        },
+        "profile_pic_url": {
+          "description": "URL of the owning account's profile picture.",
+          "type": "string"
+        },
+        "username": {
+          "description": "Username of the account that owns the post.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.IGUser": {
+      "properties": {
+        "full_name": {
+          "description": "Display name of the account that posted the media.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Instagram ID of the account that posted the media.",
+          "type": "string"
+        },
+        "is_private": {
+          "description": "Whether the account is private.",
+          "type": "boolean"
+        },
+        "is_verified": {
+          "description": "Whether the account has Instagram's verified badge.",
+          "type": "boolean"
+        },
+        "pk": {
+          "description": "Instagram primary key of the account that posted the media.",
+          "type": "string"
+        },
+        "profile_pic_url": {
+          "description": "URL of the account's profile picture.",
+          "type": "string"
+        },
+        "username": {
+          "description": "Username of the account that posted the media.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.ImageCandidate": {
+      "properties": {
+        "height": {
+          "description": "Height of this image version, in pixels.",
+          "type": "integer"
+        },
+        "url": {
+          "description": "URL of this image version.",
+          "type": "string"
+        },
+        "width": {
+          "description": "Width of this image version, in pixels.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.ImageVersions2": {
+      "properties": {
+        "candidates": {
+          "description": "Available versions of the post image, each at its own size and URL.",
+          "items": {
+            "$ref": "#/definitions/instagram.ImageCandidate"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.InstagramComment": {
+      "properties": {
+        "comment_like_count": {
+          "type": "integer"
+        },
+        "created_at": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "parent_comment_id": {
+          "type": "string"
+        },
+        "reply_count": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/instagram.InstagramCommentUser"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.InstagramCommentUser": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "profile_pic_url": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.InstagramCommentsResponse": {
+      "properties": {
+        "comments": {
+          "items": {
+            "$ref": "#/definitions/instagram.InstagramComment"
+          },
+          "type": "array"
+        },
+        "paging_info": {
+          "$ref": "#/definitions/instagram.PagingInfo"
+        },
+        "shortcode": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.InstagramPostAuthor": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.InstagramUserPost": {
+      "properties": {
+        "accessibility_caption": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "carousel_media_count": {
+          "type": "integer"
+        },
+        "display_uri": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "media_type": {
+          "type": "integer"
+        },
+        "product_type": {
+          "type": "string"
+        },
+        "shortcode": {
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/instagram.InstagramPostAuthor"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.InstagramUserPostsResponse": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/instagram.InstagramUserPost"
+          },
+          "type": "array"
+        },
+        "paging_info": {
+          "$ref": "#/definitions/instagram.PagingInfo"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.Item": {
+      "properties": {
+        "media": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.Media"
+            }
+          ],
+          "description": "The reel in this entry."
+        }
+      },
+      "type": "object"
+    },
+    "instagram.Media": {
+      "properties": {
+        "caption": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.Caption"
+            }
+          ],
+          "description": "pointer so it can be nil"
+        },
+        "code": {
+          "type": "string"
+        },
+        "comment_count": {
+          "description": "Number of comments on the reel.",
+          "type": "integer"
+        },
+        "display_uri": {
+          "description": "URL of the reel's thumbnail image.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Instagram media ID of the reel.",
+          "type": "string"
+        },
+        "image_versions2": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.ReelImageVersions"
+            }
+          ],
+          "description": "Available versions of the reel's thumbnail, each with its own URL."
+        },
+        "like_count": {
+          "description": "Number of likes on the reel.",
+          "type": "integer"
+        },
+        "media_type": {
+          "description": "1=Image 2=Video 8=Album",
+          "type": "integer"
+        },
+        "play_count": {
+          "description": "Number of times the reel has been played.",
+          "type": "integer"
+        },
+        "taken_at": {
+          "description": "Time the reel was posted, in Unix seconds. Not available for public reels, so currently omitted.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.MediaItem": {
+      "properties": {
+        "accessibility_caption": {
+          "description": "Image description (alt text) Instagram provides for accessibility.",
+          "type": "string"
+        },
+        "caption": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.IGCaption"
+            }
+          ],
+          "description": "Caption of the post."
+        },
+        "clips_metadata": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.ClipsMetadata"
+            }
+          ],
+          "description": "Reel-specific details such as the audio used."
+        },
+        "code": {
+          "type": "string"
+        },
+        "comment_count": {
+          "description": "Number of comments on the post.",
+          "type": "integer"
+        },
+        "display_uri": {
+          "description": "URL of the post's display image.",
+          "type": "string"
+        },
+        "has_audio": {
+          "description": "Whether the media has an audio track.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "Instagram media ID, such as `3693449175561021455_1067259270`.",
+          "type": "string"
+        },
+        "image_versions2": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.ImageVersions2"
+            }
+          ],
+          "description": "Available versions of the post image, each with its own URL and size."
+        },
+        "like_count": {
+          "description": "Number of likes on the post.",
+          "type": "integer"
+        },
+        "link": {
+          "description": "Link Instagram returns with the media, when present.",
+          "type": "string"
+        },
+        "media_type": {
+          "description": "Kind of media: `1` for image, `2` for video and `8` for album.",
+          "type": "integer"
+        },
+        "original_height": {
+          "description": "Height of the original media, in pixels.",
+          "type": "integer"
+        },
+        "original_width": {
+          "description": "Width of the original media, in pixels.",
+          "type": "integer"
+        },
+        "owner": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.IGOwner"
+            }
+          ],
+          "description": "Account that owns the post."
+        },
+        "pk": {
+          "description": "Numeric Instagram ID of the post, the first part of `id`.",
+          "type": "string"
+        },
+        "product_type": {
+          "description": "Kind of post, such as `clips` for a Reel or `feed` for a standard post.",
+          "type": "string"
+        },
+        "taken_at": {
+          "description": "Time the post was published, in Unix seconds.",
+          "type": "integer"
+        },
+        "user": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.IGUser"
+            }
+          ],
+          "description": "Account that posted the media."
+        },
+        "video_versions": {
+          "description": "Available renditions of the video, each with its own URL and size.",
+          "items": {
+            "$ref": "#/definitions/instagram.VideoVersion"
+          },
+          "type": "array"
+        },
+        "view_count": {
+          "description": "Number of views on the video.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.OriginalSoundInfo": {
+      "properties": {
+        "audio_asset_id": {
+          "description": "Instagram ID of the audio asset.",
+          "type": "string"
+        },
+        "ig_artist": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.IGArtist"
+            }
+          ],
+          "description": "Account credited for the sound."
+        },
+        "is_explicit": {
+          "description": "Whether the sound is marked explicit.",
+          "type": "boolean"
+        },
+        "original_audio_title": {
+          "description": "Title of the original sound.",
+          "type": "string"
+        },
+        "should_mute_audio": {
+          "description": "Whether Instagram flags the audio to be muted.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.PagingInfo": {
+      "properties": {
+        "max_id": {
+          "description": "Cursor to pass unchanged as `max_id` to fetch the next page of reels.",
+          "type": "string"
+        },
+        "more_available": {
+          "description": "Whether more reels are available after this page.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.Post": {
+      "properties": {
+        "caption": {
+          "description": "Caption text of the post.",
+          "example": "You popped the big question. For all the questions that follow, try AI Mode in Search.",
+          "type": "string"
+        },
+        "children": {
+          "description": "nested carousel media",
+          "items": {
+            "$ref": "#/definitions/instagram.Post"
+          },
+          "type": "array"
+        },
+        "comment_count": {
+          "description": "Number of comments on the post.",
+          "example": 43,
+          "type": "integer"
+        },
+        "height": {
+          "description": "Height of the post media, in pixels.",
+          "example": 1000,
+          "type": "integer"
+        },
+        "id": {
+          "description": "Instagram media ID of the post.",
+          "example": "3694065742636342530",
+          "type": "string"
+        },
+        "is_video": {
+          "description": "Whether the post is a video.",
+          "example": false,
+          "type": "boolean"
+        },
+        "like_count": {
+          "description": "Number of likes on the post.",
+          "example": 1880,
+          "type": "integer"
+        },
+        "media_url": {
+          "description": "URL of the post's image, or its cover image for a video.",
+          "example": "https://scontent-lax3-2.cdninstagram.com/v/t51.2885-15/…n.jpg",
+          "type": "string"
+        },
+        "product_type": {
+          "description": "Kind of post, such as `clips` for a Reel or `feed` for a standard post.",
+          "example": "",
+          "type": "string"
+        },
+        "shortcode": {
+          "description": "Short code from the post URL. Use it as `post_id` with the post endpoint.",
+          "example": "DND9TiOx10C",
+          "type": "string"
+        },
+        "taken_at": {
+          "example": "2025-08-07T17:16:14Z",
+          "type": "string"
+        },
+        "video_url": {
+          "description": "URL of the post's video. Present only for video posts.",
+          "example": "",
+          "type": "string"
+        },
+        "view_count": {
+          "description": "counters become pointers so they vanish when nil",
+          "example": 25023,
+          "type": "integer"
+        },
+        "width": {
+          "description": "Width of the post media, in pixels.",
+          "example": 750,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.ReelImageCandidate": {
+      "properties": {
+        "height": {
+          "description": "Height of this thumbnail version, in pixels. Omitted when unknown.",
+          "type": "integer"
+        },
+        "url": {
+          "description": "URL of this thumbnail version.",
+          "type": "string"
+        },
+        "width": {
+          "description": "Width of this thumbnail version, in pixels. Omitted when unknown.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.ReelImageVersions": {
+      "properties": {
+        "candidates": {
+          "description": "Available versions of the reel thumbnail, each with its own URL.",
+          "items": {
+            "$ref": "#/definitions/instagram.ReelImageCandidate"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.ReelResponse": {
+      "properties": {
+        "items": {
+          "description": "Reels on this page.",
+          "items": {
+            "$ref": "#/definitions/instagram.Item"
+          },
+          "type": "array"
+        },
+        "paging_info": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.PagingInfo"
+            }
+          ],
+          "description": "Cursor details for fetching the next page of reels."
+        }
+      },
+      "type": "object"
+    },
+    "instagram.RelatedProfile": {
+      "properties": {
+        "full_name": {
+          "description": "Display name of the suggested account.",
+          "example": "Gmail",
+          "type": "string"
+        },
+        "id": {
+          "description": "Numeric Instagram user ID of the suggested account.",
+          "example": "1234567890",
+          "type": "string"
+        },
+        "is_private": {
+          "description": "Whether the suggested account is private.",
+          "example": false,
+          "type": "boolean"
+        },
+        "is_verified": {
+          "description": "Whether the suggested account has Instagram's verified badge.",
+          "example": true,
+          "type": "boolean"
+        },
+        "profile_pic_url": {
+          "description": "URL of the suggested account's profile picture.",
+          "example": "https://…/profile.jpg",
+          "type": "string"
+        },
+        "username": {
+          "description": "Username of the suggested account.",
+          "example": "gmail",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.User": {
+      "properties": {
+        "full_name": {
+          "description": "Display name of the account.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Numeric Instagram user ID of the account.",
+          "type": "string"
+        },
+        "username": {
+          "description": "Username of the account.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.UserProfile": {
+      "properties": {
+        "bio_links": {
+          "description": "Links listed in the profile bio.",
+          "example": [
+            "[\"https://linkin.bio/google\"]"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "biography": {
+          "description": "Bio text shown on the profile.",
+          "example": "Here to help.",
+          "type": "string"
+        },
+        "category_name": {
+          "description": "not present in sample",
+          "example": "",
+          "type": "string"
+        },
+        "external_url": {
+          "description": "Website link shown on the profile.",
+          "example": "https://linkin.bio/google",
+          "type": "string"
+        },
+        "fbid": {
+          "description": "Alternate numeric ID of the account, as Instagram returns it.",
+          "example": "17841401778116675",
+          "type": "string"
+        },
+        "followers_count": {
+          "description": "Number of accounts following this profile.",
+          "example": 15607284,
+          "type": "integer"
+        },
+        "following_count": {
+          "description": "Number of accounts this profile follows.",
+          "example": 38,
+          "type": "integer"
+        },
+        "full_name": {
+          "description": "Display name shown on the profile.",
+          "example": "Google",
+          "type": "string"
+        },
+        "id": {
+          "description": "Numeric Instagram user ID. Use it with the reels endpoint.",
+          "example": "1067259270",
+          "type": "string"
+        },
+        "is_private": {
+          "description": "Whether the account is private.",
+          "example": false,
+          "type": "boolean"
+        },
+        "is_verified": {
+          "description": "Whether the account has Instagram's verified badge.",
+          "example": true,
+          "type": "boolean"
+        },
+        "location": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/instagram.BusinessAddress"
+            }
+          ],
+          "description": "Business address shown on the profile."
+        },
+        "posts": {
+          "description": "Recent posts shown on the profile.",
+          "items": {
+            "$ref": "#/definitions/instagram.Post"
+          },
+          "type": "array"
+        },
+        "posts_count": {
+          "description": "Total number of posts on the profile.",
+          "example": 2867,
+          "type": "integer"
+        },
+        "profile_pic_url": {
+          "description": "URL of the profile picture.",
+          "example": "https://scontent-lax3-1.cdninstagram.com/v/t51.2885-19/…n.jpg",
+          "type": "string"
+        },
+        "related_profiles": {
+          "description": "Accounts Instagram suggests as related to this profile.",
+          "items": {
+            "$ref": "#/definitions/instagram.RelatedProfile"
+          },
+          "type": "array"
+        },
+        "username": {
+          "description": "Instagram username of the profile.",
+          "example": "google",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.VideoVersion": {
+      "properties": {
+        "height": {
+          "description": "Height of this video rendition, in pixels.",
+          "type": "integer"
+        },
+        "type": {
+          "description": "Instagram's numeric code for this video rendition.",
+          "type": "integer"
+        },
+        "url": {
+          "description": "URL of this video rendition.",
+          "type": "string"
+        },
+        "width": {
+          "description": "Width of this video rendition, in pixels.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.commentsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/instagram.InstagramCommentsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.postResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/instagram.MediaItem"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.profileResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/instagram.UserProfile"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.reelsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/instagram.ReelResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "instagram.userPostsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/instagram.InstagramUserPostsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/instagram/post/comments": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns top-level comments for a public Instagram post or Reel. `reply_count` is included when the logged-out source exposes it; reply bodies are not available on this anonymous surface. Pass `paging_info.max_id` back as `max_id` for the next comment page.",
+        "operationId": "instagram-comments",
+        "parameters": [
+          {
+            "description": "Public Instagram post or Reel URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.instagram.com/google/p/DecN711mjpI/"
+          },
+          {
+            "description": "Opaque cursor from the previous response's paging_info.max_id",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped top-level comments page",
+            "schema": {
+              "$ref": "#/definitions/instagram.commentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Post or Reel not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Anonymous upstream access denied or unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve paginated Instagram comments",
+        "tags": [
+          "instagram"
+        ]
+      }
+    },
+    "/instagram/post/{id}/{post_id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns media details for an Instagram URL shortcode. Use media.code from the reels response or shortcode from a public post URL; numeric media IDs are rejected.",
+        "operationId": "instagram-post",
+        "parameters": [
+          {
+            "description": "Instagram user ID retained for route compatibility; ownership is not verified",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1067259270"
+          },
+          {
+            "description": "Instagram URL shortcode (media.code), not a numeric media ID",
+            "in": "path",
+            "name": "post_id",
+            "required": true,
+            "type": "string",
+            "x-example": "DNBxHTZRigP"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped media item payload",
+            "schema": {
+              "$ref": "#/definitions/instagram.postResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No post found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve a specific Instagram post by URL shortcode",
+        "tags": [
+          "instagram"
+        ]
+      }
+    },
+    "/instagram/profile/{username}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the public profile of an Instagram account by `username`. The response has the user id, full name, biography, bio links, external URL, category, follower, following and post counts, verified and private flags, location, profile picture, recent posts with captions and like counts, and related profiles.",
+        "operationId": "instagram-profile",
+        "parameters": [
+          {
+            "description": "Instagram username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "google"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped profile payload",
+            "schema": {
+              "$ref": "#/definitions/instagram.profileResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Profile not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve an Instagram user profile by username",
+        "tags": [
+          "instagram"
+        ]
+      }
+    },
+    "/instagram/reels/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns up to 12 public Reels via anonymous proxied HTTP for the numeric Instagram user ID. Supports opaque `max_id` pagination. Captions, timestamps and original image dimensions are omitted when the public source does not expose them.",
+        "operationId": "instagram-reels",
+        "parameters": [
+          {
+            "description": "Numeric Instagram user ID (not a username)",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "45374573700"
+          },
+          {
+            "description": "Pagination cursor for fetching the next page of Reels",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped Reels feed payload",
+            "schema": {
+              "$ref": "#/definitions/instagram.reelsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No Reels found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Anonymous upstream access denied or unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve Instagram Reels for a user",
+        "tags": [
+          "instagram"
+        ]
+      }
+    },
+    "/instagram/user/{username}/posts": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns public posts and Reels from the logged-out Posts tab for an Instagram username. Each item exposes the fields available in Instagram's public grid; source-omitted metrics and dimensions are not inferred. Pass `paging_info.max_id` back as `max_id` for the next page.",
+        "operationId": "instagram-user-posts",
+        "parameters": [
+          {
+            "description": "Instagram username, optionally prefixed with @",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "google"
+          },
+          {
+            "description": "Opaque cursor from the previous response's paging_info.max_id",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped user posts page",
+            "schema": {
+              "$ref": "#/definitions/instagram.userPostsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Profile not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Anonymous upstream access denied or unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve paginated Instagram user posts",
+        "tags": [
+          "instagram"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "instagram"
+    }
+  ]
+}

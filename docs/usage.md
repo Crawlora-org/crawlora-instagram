@@ -2,7 +2,7 @@
 
 This reference lists all 5 public Instagram API endpoints exposed by the JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust clients, including the `@crawlora-org/instagram`, `crawlora-instagram`, and `crawlora-instagram` packages. The clients call Crawlora's hosted API. Set `CRAWLORA_API_KEY` to a key for your Crawlora account before making requests. Service usage is billed under that account. These clients do not run a browser or scrape Instagram locally; Crawlora is independent from and not endorsed by Instagram or its owners.
 
-The package tracks the public API contract revision `sha256:1183497cbe539687b724491aab17b4b502d41f588e815986b0b0055f4d091128` bundled with release `0.1.0`. Maintainers can preview daily contract updates with the repository's `Sync live API contract` workflow; unchanged contracts do not produce package releases.
+The package tracks the public API contract revision `sha256:ad69c904a7825f8e69e3ec981e59bc868db99a105e7b8d70b33b7e19870a9f18` bundled with release `0.2.0`. Maintainers can preview daily contract updates with the repository's `Sync live API contract` workflow; unchanged contracts do not produce package releases.
 
 All language packages expose the selected public API operations in the bundled contract. JavaScript uses camelCase methods, Python and Rust use snake_case methods. JavaScript, Python, and Rust methods are grouped under `instagram`; Rust uses typed parameter structs and returns the complete HTTP response.
 

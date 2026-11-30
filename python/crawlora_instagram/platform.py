@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class InstagramClient(CrawloraClient):
     """Synchronous Instagram API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-instagram-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-instagram-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     def comments(self, **params: Any) -> Any:
@@ -43,7 +43,7 @@ class InstagramClient(CrawloraClient):
 class AsyncInstagramClient(AsyncCrawloraClient):
     """Asynchronous Instagram API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-instagram-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-instagram-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     async def comments(self, **params: Any) -> Any:

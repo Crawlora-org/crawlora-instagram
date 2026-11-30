@@ -26,7 +26,7 @@ final class Client
     private ?\Closure $transport;
 
     public const PLATFORM = 'instagram';
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.2.0';
     public const OPERATION_COUNT = 5;
     public const OPERATION_IDS = ["instagram-comments", "instagram-post", "instagram-profile", "instagram-reels", "instagram-user-posts"];
 
@@ -57,7 +57,7 @@ JSON, true, 512, JSON_THROW_ON_ERROR);
         $url = $this->buildUrl($operation, $params);
         $headers = [
             'x-api-key: ' . $this->apiKey,
-            'User-Agent: crawlora-instagram-php/0.1.0',
+            'User-Agent: crawlora-instagram-php/0.2.0',
             'Accept: ' . (in_array('text/plain', $operation['produces'], true) ? 'application/json, text/plain' : 'application/json'),
         ];
         if ($payload !== null) {

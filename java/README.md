@@ -8,7 +8,7 @@ The official Java client for Crawlora's hosted Instagram API. It exposes 5 endpo
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-instagram</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 

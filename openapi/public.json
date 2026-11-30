@@ -741,6 +741,10 @@
           "example": "https://linkin.bio/google",
           "type": "string"
         },
+        "extras": {
+          "description": "Every member of the upstream profile payload the typed fields do not model, mirroring the\npayload: the user object's other members (business contact and category fields, highlight\nand reel counts, pronouns, bio entities, collections and more) and, under\n`data.user.edge_owner_to_timeline_media.edges`, each post node's remaining members. Arrays\nalign by index with `null` where an element has nothing extra. Instagram's `count` members\nof the follower, following and post totals are repeated here (the typed wire models them\nunder a different key spelling).",
+          "type": "object"
+        },
         "fbid": {
           "description": "Alternate numeric ID of the account, as Instagram returns it.",
           "example": "17841401778116675",

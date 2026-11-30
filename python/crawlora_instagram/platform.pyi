@@ -128,6 +128,7 @@ ModelInstagramUserProfile = TypedDict('ModelInstagramUserProfile', {
     'biography': NotRequired[str],
     'category_name': NotRequired[str],
     'external_url': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'fbid': NotRequired[str],
     'followers_count': NotRequired[int],
     'following_count': NotRequired[int],

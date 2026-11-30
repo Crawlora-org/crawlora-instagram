@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crawlora-instagram"
-version = "0.1.0"
+version = "0.2.0"
 description = "Crawlora Instagram API client with 5 endpoints for public profile, post, comment, and Reels data"
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "instagram", "instagram-api", "instagram-scraper", "instagram-data", "instagram-public-profile", "instagram-post", "instagram-comment", "instagram-reels-data"]

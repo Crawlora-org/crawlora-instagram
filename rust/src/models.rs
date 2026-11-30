@@ -661,6 +661,8 @@ pub struct ModelInstagramUserProfile {
         skip_serializing_if = "Option::is_none"
     )]
     pub external_url: Option<String>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(rename = "fbid", default, skip_serializing_if = "Option::is_none")]
     pub fbid: Option<String>,
     #[serde(

@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = InstagramClient
 AsyncClient = AsyncInstagramClient
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 DISPLAY_NAME = 'Instagram'
 PLATFORM = 'instagram'
-CONTRACT_REVISION = 'sha256:1183497cbe539687b724491aab17b4b502d41f588e815986b0b0055f4d091128'
+CONTRACT_REVISION = 'sha256:ad69c904a7825f8e69e3ec981e59bc868db99a105e7b8d70b33b7e19870a9f18'
 
 __all__ = [
     "InstagramClient", "AsyncInstagramClient", "Client", "AsyncClient",

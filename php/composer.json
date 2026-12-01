@@ -1,6 +1,6 @@
 {
   "name": "crawlora/instagram",
-  "description": "Crawlora Instagram API client with 5 endpoints for public profile, post, comment, and Reels data",
+  "description": "PHP client for Crawlora's hosted Instagram API. Access public profile, post, comment, and Reels data.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -39,6 +39,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=instagram-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-instagram",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=instagram-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-instagram/blob/main/php/README.md"
   }
 }

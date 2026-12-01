@@ -2,6 +2,8 @@
 
 This Ruby gem calls Crawlora's hosted Instagram API at `https://api.crawlora.net/api/v1`. It exposes 5 endpoints covering public profile, post, comment, and Reels data; it does not call or scrape Instagram directly. Requests require your Crawlora API key and use your account's service plan.
 
+[Try in Playground](https://crawlora.net/playground?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=instagram-ruby-playground) · [Sign up](https://crawlora.net/signup?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=instagram-ruby-signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=instagram-ruby-api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=instagram-ruby-pricing)
+
 ## Install
 
 ```ruby

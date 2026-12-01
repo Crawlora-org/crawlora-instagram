@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name = "crawlora-instagram"
   spec.version = Crawlora::Instagram::VERSION
   spec.summary = "Instagram API client for Crawlora (5 endpoints)"
-  spec.description = "Ruby client for Crawlora's hosted Instagram API. Covers public profile, post, comment, and Reels data across 5 endpoints."
+  spec.description = "Ruby client for Crawlora's hosted Instagram API. Access public profile, post, comment, and Reels data. Requires a Crawlora API key."
   spec.authors = ["Crawlora"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6"

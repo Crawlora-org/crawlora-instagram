@@ -2,12 +2,12 @@
   "api_path_prefix": "/instagram/",
   "async_class_name": "AsyncInstagramClient",
   "class_name": "InstagramClient",
-  "contract_revision": "sha256:ad69c904a7825f8e69e3ec981e59bc868db99a105e7b8d70b33b7e19870a9f18",
+  "contract_revision": "sha256:7aabfe34e9bf46310b5eed6ecca489f2ebe30955fb125b32cfb295c34d46da97",
   "coverage_summary": "public profile, post, comment, and Reels data",
   "display_name": "Instagram",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-instagram",
-  "golang_version": "0.2.0",
+  "golang_version": "0.3.0",
   "group_name": "instagram",
   "java_description": "Java client for Crawlora's hosted Instagram API. Access public profile, post, comment, and Reels data. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-instagram",
@@ -19,6 +19,13 @@
   "platform": "instagram",
   "python_name": "crawlora-instagram",
   "releases": [
+    {
+      "changes": [
+        "Updated operation contracts: instagram-comments, instagram-post, instagram-reels, instagram-user-posts."
+      ],
+      "date": "2026-12-02",
+      "version": "0.3.0"
+    },
     {
       "changes": [
         "Updated operation contracts: instagram-profile."
@@ -39,6 +46,6 @@
   "ruby_gem_name": "crawlora-instagram",
   "rust_crate_name": "crawlora-instagram",
   "rust_module_name": "crawlora_instagram",
-  "source_contract_sha256": "94666cc0ac9c790e6660ad6124069f4bcfa133d995b1ce371a8674f716e280a4",
-  "version": "0.2.0"
+  "source_contract_sha256": "be346ba8529bd661f7c13a5e4d7d7f250654626408f54dd7703124e0b6731384",
+  "version": "0.3.0"
 }

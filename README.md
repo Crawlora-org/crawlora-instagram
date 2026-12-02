@@ -10,7 +10,7 @@ Official Crawlora client packages for the hosted Instagram API. Access 5 API end
 - Python: [`crawlora-instagram`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-instagram`](go.mod)
 - Ruby: [`crawlora-instagram`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-instagram:0.2.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-instagram:0.3.0`](java/README.md)
 - PHP: [`crawlora/instagram`](php/README.md)
 - Rust: [`crawlora-instagram`](rust/README.md)
 

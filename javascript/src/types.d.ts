@@ -16,6 +16,7 @@ export interface ModelInstagramUserPostsResponseDoc {
 }
 
 export interface ModelInstagramInstagramUserPostsResponse {
+  "extras"?: Record<string, unknown>;
   "items"?: Array<ModelInstagramInstagramUserPost>;
   "paging_info"?: ModelInstagramPagingInfo;
   "username"?: string;
@@ -31,6 +32,7 @@ export interface ModelInstagramInstagramUserPost {
   "caption"?: string;
   "carousel_media_count"?: number;
   "display_uri"?: string;
+  "extras"?: Record<string, unknown>;
   "id"?: string;
   "media_type"?: number;
   "product_type"?: string;
@@ -50,11 +52,13 @@ export interface ModelInstagramReelsResponseDoc {
 }
 
 export interface ModelInstagramReelResponse {
+  "extras"?: Record<string, unknown>;
   "items"?: Array<ModelInstagramItem>;
   "paging_info"?: ModelInstagramPagingInfo;
 }
 
 export interface ModelInstagramItem {
+  "extras"?: Record<string, unknown>;
   "media"?: ModelInstagramMedia;
 }
 
@@ -166,6 +170,8 @@ export interface ModelInstagramMediaItem {
   "code"?: string;
   "comment_count"?: number;
   "display_uri"?: string;
+  "embed_context"?: Record<string, unknown>;
+  "extras"?: Record<string, unknown>;
   "has_audio"?: boolean;
   "id"?: string;
   "image_versions2"?: ModelInstagramImageVersions2;
@@ -251,6 +257,7 @@ export interface ModelInstagramCommentsResponseDoc {
 
 export interface ModelInstagramInstagramCommentsResponse {
   "comments"?: Array<ModelInstagramInstagramComment>;
+  "extras"?: Record<string, unknown>;
   "paging_info"?: ModelInstagramPagingInfo;
   "shortcode"?: string;
 }
@@ -258,6 +265,7 @@ export interface ModelInstagramInstagramCommentsResponse {
 export interface ModelInstagramInstagramComment {
   "comment_like_count"?: number;
   "created_at"?: number;
+  "extras"?: Record<string, unknown>;
   "id"?: string;
   "parent_comment_id"?: string;
   "reply_count"?: number;

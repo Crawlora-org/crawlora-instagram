@@ -41,6 +41,7 @@ ModelInstagramUserPostsResponseDoc = TypedDict('ModelInstagramUserPostsResponseD
 }, total=False)
 
 ModelInstagramInstagramUserPostsResponse = TypedDict('ModelInstagramInstagramUserPostsResponse', {
+    'extras': NotRequired[dict[str, Any]],
     'items': NotRequired[list[ModelInstagramInstagramUserPost]],
     'paging_info': NotRequired[ModelInstagramPagingInfo],
     'username': NotRequired[str],
@@ -56,6 +57,7 @@ ModelInstagramInstagramUserPost = TypedDict('ModelInstagramInstagramUserPost', {
     'caption': NotRequired[str],
     'carousel_media_count': NotRequired[int],
     'display_uri': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[str],
     'media_type': NotRequired[int],
     'product_type': NotRequired[str],
@@ -75,11 +77,13 @@ ModelInstagramReelsResponseDoc = TypedDict('ModelInstagramReelsResponseDoc', {
 }, total=False)
 
 ModelInstagramReelResponse = TypedDict('ModelInstagramReelResponse', {
+    'extras': NotRequired[dict[str, Any]],
     'items': NotRequired[list[ModelInstagramItem]],
     'paging_info': NotRequired[ModelInstagramPagingInfo],
 }, total=False)
 
 ModelInstagramItem = TypedDict('ModelInstagramItem', {
+    'extras': NotRequired[dict[str, Any]],
     'media': NotRequired[ModelInstagramMedia],
 }, total=False)
 
@@ -191,6 +195,8 @@ ModelInstagramMediaItem = TypedDict('ModelInstagramMediaItem', {
     'code': NotRequired[str],
     'comment_count': NotRequired[int],
     'display_uri': NotRequired[str],
+    'embed_context': NotRequired[dict[str, Any]],
+    'extras': NotRequired[dict[str, Any]],
     'has_audio': NotRequired[bool],
     'id': NotRequired[str],
     'image_versions2': NotRequired[ModelInstagramImageVersions2],
@@ -276,6 +282,7 @@ ModelInstagramCommentsResponseDoc = TypedDict('ModelInstagramCommentsResponseDoc
 
 ModelInstagramInstagramCommentsResponse = TypedDict('ModelInstagramInstagramCommentsResponse', {
     'comments': NotRequired[list[ModelInstagramInstagramComment]],
+    'extras': NotRequired[dict[str, Any]],
     'paging_info': NotRequired[ModelInstagramPagingInfo],
     'shortcode': NotRequired[str],
 }, total=False)
@@ -283,6 +290,7 @@ ModelInstagramInstagramCommentsResponse = TypedDict('ModelInstagramInstagramComm
 ModelInstagramInstagramComment = TypedDict('ModelInstagramInstagramComment', {
     'comment_like_count': NotRequired[int],
     'created_at': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'id': NotRequired[str],
     'parent_comment_id': NotRequired[str],
     'reply_count': NotRequired[int],

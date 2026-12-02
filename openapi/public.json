@@ -210,6 +210,10 @@
         "created_at": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every member of the comment's connection edge the typed fields do not model: the edge `cursor`\nand, under `node`, `pk`, `is_covered`, `restricted_status`, `has_translation`, `giphy_media_info` and the\ncommenter's `pk`, `is_verified` and `is_unpublished` (real 2026-12-02 capture), plus any member Instagram adds.",
+          "type": "object"
+        },
         "id": {
           "type": "string"
         },
@@ -250,6 +254,10 @@
           },
           "type": "array"
         },
+        "extras": {
+          "description": "Extras carries every other member of the GraphQL response (the media `__typename`, `geoblocked_comment_notices`,\n`extensions.server_metadata` and anything Instagram adds), mirroring the upstream object. The comments carry their own extras.",
+          "type": "object"
+        },
         "paging_info": {
           "$ref": "#/definitions/instagram.PagingInfo"
         },
@@ -284,6 +292,10 @@
         "display_uri": {
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every member of the post's connection edge the typed fields do not model: the edge `cursor` and, under\n`node`, `__isXIGPolarisMedia`, `seo_canonical_url`, the Polaris `id` and anything Instagram adds (real 2026-12-02 capture).",
+          "type": "object"
+        },
         "id": {
           "type": "string"
         },
@@ -304,6 +316,10 @@
     },
     "instagram.InstagramUserPostsResponse": {
       "properties": {
+        "extras": {
+          "description": "Extras carries every other member of the GraphQL response (the profile `pk` and `id`, `extensions.server_metadata` and\nanything Instagram adds), mirroring the upstream object. The posts carry their own extras.",
+          "type": "object"
+        },
         "items": {
           "items": {
             "$ref": "#/definitions/instagram.InstagramUserPost"
@@ -321,6 +337,10 @@
     },
     "instagram.Item": {
       "properties": {
+        "extras": {
+          "description": "Extras carries every member of the reel's connection edge the typed fields do not model: the edge `cursor` and, under\n`node`, `__isXIGPolarisMedia`, the Polaris `id`, `user`, `like_and_view_counts_disabled`, `clips_tab_pinned_user_ids`,\n`seo_canonical_url` and anything Instagram adds (real 2026-12-02 capture).",
+          "type": "object"
+        },
         "media": {
           "allOf": [
             {
@@ -416,6 +436,14 @@
         "display_uri": {
           "description": "URL of the post's display image.",
           "type": "string"
+        },
+        "embed_context": {
+          "description": "EmbedContext carries the members of the embed page's context object around the media (poster profile counters,\nembed flags and anything else), when the item came from the embed page.",
+          "type": "object"
+        },
+        "extras": {
+          "description": "Extras carries every member of the media object the typed fields do not model, mirroring the upstream object:\nfor the public embed page, `video_url`, the like and comment counts (`edge_liked_by`, `edge_media_to_comment`),\n`taken_at_timestamp`, the carousel children, `owner`, location, tagged users and every other `shortcode_media` member.",
+          "type": "object"
         },
         "has_audio": {
           "description": "Whether the media has an audio track.",
@@ -644,6 +672,10 @@
     },
     "instagram.ReelResponse": {
       "properties": {
+        "extras": {
+          "description": "Extras carries every other member of the public reels GraphQL response (the profile `id`, `extensions.server_metadata`\nand anything Instagram adds), mirroring the upstream object. The reels carry their own extras.",
+          "type": "object"
+        },
         "items": {
           "description": "Reels on this page.",
           "items": {

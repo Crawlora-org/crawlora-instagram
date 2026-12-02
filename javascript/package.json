@@ -1,6 +1,6 @@
 {
   "name": "@crawlora-org/instagram",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "JavaScript and TypeScript client for Crawlora's hosted Instagram API. Access public profile, post, comment, and Reels data.",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=instagram-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-instagram/issues" },

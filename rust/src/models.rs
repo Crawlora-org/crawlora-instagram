@@ -189,6 +189,8 @@ pub struct ModelInstagramInstagramComment {
         skip_serializing_if = "Option::is_none"
     )]
     pub created_at: Option<i64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
     #[serde(
@@ -231,6 +233,8 @@ pub struct ModelInstagramInstagramCommentUser {
 pub struct ModelInstagramInstagramCommentsResponse {
     #[serde(rename = "comments", default, skip_serializing_if = "Option::is_none")]
     pub comments: Option<Vec<ModelInstagramInstagramComment>>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "paging_info",
         default,
@@ -275,6 +279,8 @@ pub struct ModelInstagramInstagramUserPost {
         skip_serializing_if = "Option::is_none"
     )]
     pub display_uri: Option<String>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
     #[serde(
@@ -299,6 +305,8 @@ pub struct ModelInstagramInstagramUserPost {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelInstagramInstagramUserPostsResponse {
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<ModelInstagramInstagramUserPost>>,
     #[serde(
@@ -315,6 +323,8 @@ pub struct ModelInstagramInstagramUserPostsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelInstagramItem {
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(rename = "media", default, skip_serializing_if = "Option::is_none")]
     pub media: Option<ModelInstagramMedia>,
     #[serde(flatten)]
@@ -401,6 +411,14 @@ pub struct ModelInstagramMediaItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub display_uri: Option<String>,
+    #[serde(
+        rename = "embed_context",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub embed_context: Option<serde_json::Value>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(rename = "has_audio", default, skip_serializing_if = "Option::is_none")]
     pub has_audio: Option<bool>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
@@ -589,6 +607,8 @@ pub struct ModelInstagramReelImageVersions {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelInstagramReelResponse {
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<ModelInstagramItem>>,
     #[serde(

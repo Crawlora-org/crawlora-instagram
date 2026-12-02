@@ -9,7 +9,7 @@ import {
 
 export class InstagramClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-instagram-js/0.2.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-instagram-js/0.3.0" });
     this["comments"] = (...args) => this.request("instagram-comments", ...args);
     this["post"] = (...args) => this.request("instagram-post", ...args);
     this["profile"] = (...args) => this.request("instagram-profile", ...args);
@@ -27,5 +27,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.2.0";
+export const VERSION = "0.3.0";
 export default InstagramClient;

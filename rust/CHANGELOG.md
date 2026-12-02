@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 — 2026-12-02
+
+- Updated operation contracts: instagram-comments, instagram-post, instagram-reels, instagram-user-posts.
+
 ## 0.2.0 — 2026-11-30
 
 - Updated operation contracts: instagram-profile.
